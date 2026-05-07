@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部 -->
+    <header class="header">
+      <div class="session-counter" id="session-counter">已完成：0</div>
+      <label class="always-on-top">
+        <span>置顶</span>
+        <input type="checkbox" id="always-on-top-toggle">
+        <span class="toggle-slider"></span>
+      </label>
+    </header>
+
+    <!-- 计时器 -->
+    <main class="timer-section">
+      <svg viewBox="0 0 200 200" id="timer-svg">
+        <circle cx="100" cy="100" r="85"
+                fill="none"
+                stroke="var(--ring-track)"
+                stroke-width="10"
+                class="ring-track" />
+        <circle id="progress-ring" cx="100" cy="100" r="85"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="534.07"
+                stroke-dashoffset="0"
+                transform="rotate(-90 100 100)" />
+        <text id="timer-text" x="100" y="95"
+              text-anchor="middle"
+              fill="var(--text-primary)"
+              font-size="36"
+              font-family="'Segoe UI', monospace"
+              font-weight="300">25:00</text>
+        <text id="mode-label" x="100" y="125"
+              text-anchor="middle"
+              fill="var(--text-secondary)"
+              font-size="13"
+              font-family="'Segoe UI', sans-serif"
+              letter-spacing="3">工作中</text>
+      </svg>
+
+      <div class="controls">
+        <button id="btn-start" class="btn btn-primary">开始</button>
+        <button id="btn-pause" class="btn btn-secondary" disabled>暂停</button>
+        <button id="btn-reset" class="btn btn-secondary">重置</button>
+      </div>
+    </main>
+
+    <!-- 设置 -->
+    <footer class="settings-section">
+      <button id="btn-settings-toggle" class="settings-toggle">设置</button>
+      <div class="settings-panel" id="settings-panel">
+        <div class="settings-row">
+          <label>工作时长（分钟）</label>
+          <input type="number" id="work-duration" min="1" max="999" value="25">
+        </div>
+        <div class="settings-row">
+          <label>休息时长（分钟）</label>
+          <input type="number" id="break-duration" min="1" max="999" value="5">
+        </div>
+        <button id="btn-save" class="btn btn-primary btn-save">保存</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
